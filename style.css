@@ -618,7 +618,43 @@ h2 {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.when { margin-top: auto; font-size: 12px; color: var(--muted); }
+.when { font-size: 12px; color: var(--muted); }
+
+/* repo link fills the tile; the Site button sits above it */
+.tile-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.tile-link:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tile-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 34px; }
+.btn.site { z-index: 2; height: 34px; padding: 0 13px 0 10px; font-size: 14px; background: var(--ink); color: var(--on-ink); }
+.tile:has(.site:hover) .arrow { transform: none; background: var(--faint); color: inherit; }
+
+/* fatCMS teaser: a slow liquid blob, no link yet */
+.tile.teaser { cursor: default; }
+.tile.teaser > :not(.blob, .sheen) { position: relative; z-index: 1; }
+.blob {
+  position: absolute;
+  right: -46px;
+  bottom: -64px;
+  width: 210px;
+  height: 210px;
+  background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--accent) 55%, transparent), color-mix(in srgb, var(--accent) 12%, transparent) 70%);
+  border-radius: 46% 54% 38% 62% / 52% 40% 60% 48%;
+  animation: blob 9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes blob {
+  50% { border-radius: 60% 40% 55% 45% / 38% 58% 42% 62%; transform: rotate(40deg) scale(1.06); }
+  to { border-radius: 40% 60% 46% 54% / 56% 44% 56% 44%; transform: rotate(90deg) scale(.96); }
+}
+.soon {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--faint);
+  font: 400 12px/1 "Geist Mono", monospace;
+  color: var(--muted);
+}
 
 /* ---------- scroll reveal ---------- */
 .reveal {

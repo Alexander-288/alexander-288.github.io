@@ -10,8 +10,11 @@ const MAP = {
     blurb: 'Color library in your browser. Find colors by describing them.' },
   'graass-studio': { cat: 'big', order: 5, title: 'graass studio', img: 'previews/graass.webp', logo: 'logos/graass.svg',
     blurb: 'Stylized GPU grass field with steerable wind, colors, light and camera.' },
-  bluntCMS: { cat: 'big' },
-  'ai-racing-gdot-thing': { cat: 'big', title: 'AI Racing' },
+  // small tiles in Big; site adds a Site button
+  bluntCMS: { cat: 'big', order: 1, small: true, site: 'https://alexander-288.github.io/bluntcms-site/' },
+  'fluidity-ui': { cat: 'big', order: 3, small: true, site: true, title: 'Fluidity UI',
+    blurb: 'Liquid UI components that pour, stretch and merge. No dependencies.' },
+  'ai-racing-gdot-thing': { cat: 'big', order: 4, title: 'AI Racing' },
   'burnt-fighters': { cat: 'code' },
   informatica: { cat: 'exp', img: 'previews/informatica.webp', blurb: 'Informatics coursework and experiments, with a gallery.' },
   factorial2: { cat: 'exp', img: 'previews/factorial2.webp', blurb: 'Area between x² and cos x: bisection, trapezoids and Simpson.' },
@@ -45,6 +48,8 @@ const CORD = {
 
 // sites on organisations I'm part of
 const ORGS = [
+  { title: 'fatCMS', cat: 'big', order: 2, live: false, small: true, teaser: true,
+    sub: 'Template-first CMS with a mouse-first liquid editor. Sister to bluntCMS.' },
   { title: 'KNF ULO', cat: 'big', order: 4, live: true, url: 'https://knf-ulo.github.io/', repo: 'https://github.com/knf-ulo/knf-ulo.github.io',
     img: 'previews/knf.webp', logo: 'logos/knf.png', sub: 'Physics club building a Formula Student car.' },
   { title: 'Personal site', cat: 'big', order: 7, live: true, url: 'https://tryton.vlo.gda.pl/u/s296/',
@@ -54,7 +59,7 @@ const ORGS = [
 // repos never shown
 const HIDE = new Set([
   USER, `${USER}.github.io`, 'cpp-project-template', 'wizytowka-business-card', 'portfolio',
-  'GameEngineProject', 'Create-Foundation',
+  'GameEngineProject', 'Create-Foundation', 'bluntcms-site',
 ].map((s) => s.toLowerCase()));
 
 // used when the GitHub API can't be reached
@@ -65,6 +70,7 @@ const SNAPSHOT = [
   ['factorial2', 1, 'HTML', '2026-10-16', ''],
   ['informatica', 1, 'HTML', '2026-09-24', ''],
   ['Tessera', 1, 'HTML', '2026-08-26', ''],
+  ['fluidity-ui', 1, 'JavaScript', '2026-12-19', ''],
   ['bluntCMS', 0, 'JavaScript', '2026-10-05', 'Stupid simple flat-file CMS: edit your static HTML site right on the page. A few PHP + JS files, no database, no build step.'],
   ['ai-racing-gdot-thing', 0, 'GDScript', '2026-09-09', '3D AI racing competition in Godot 4: build a car\'s brain as a node graph, then race it on tracks it has never seen.'],
   ['burnt-fighters', 0, 'Java', '2026-08-20', 'Makes Create and Create: FireFighting Additions actually put out Burnt Basic fires. NeoForge 1.21.1.'],
@@ -122,13 +128,19 @@ function card(it, i) {
 }
 
 function tile(it, i) {
-  return `<a class="tile rim ${rv(it)} tilt" data-key="${esc(it.title)}" href="${esc(it.repo)}" style="--i:${i}">
+  const t = it.teaser;
+  // the repo link covers the tile, so a Site button can sit on top of it
+  return `<article class="tile rim ${rv(it)} tilt${t ? ' teaser' : ''}" data-key="${esc(it.title)}" style="--i:${i}">
     <span class="sheen"></span>
-    <div class="tile-top"><span class="lang">${esc(it.lang || 'Repo')}</span><span class="arrow">${ARROW}</span></div>
+    ${t ? '<span class="blob" aria-hidden="true"></span>' : `<a class="tile-link" href="${esc(it.repo)}" aria-label="${esc(it.title)} on GitHub"></a>`}
+    <div class="tile-top"><span class="lang">${t ? 'In the works' : esc(it.lang || 'Repo')}</span>${t ? '' : `<span class="arrow">${ARROW}</span>`}</div>
     <h3>${esc(it.title)}</h3>
     ${it.sub ? `<p>${esc(it.sub)}</p>` : ''}
-    <span class="when">${esc(it.when)}</span>
-  </a>`;
+    <div class="tile-foot">
+      ${t ? '<span class="soon">Coming soon</span>' : `<span class="when">${esc(it.when)}</span>`}
+      ${it.site ? `<a class="btn site" href="${esc(it.site)}">${ARROW}Site</a>` : ''}
+    </div>
+  </article>`;
 }
 
 // small line icons for the files in the Cord folder
@@ -202,6 +214,7 @@ function render(repos) {
         cat: m.cat || (r.has_pages ? 'big' : 'code'),
         order: m.order || 99,
         live: r.has_pages,
+        site: m.site === true ? (r.homepage || pagesUrl(r.name)) : m.site,
         url: r.homepage || pagesUrl(r.name),
         repo: r.html_url,
         sub: m.blurb || r.description || '',
@@ -216,7 +229,8 @@ function render(repos) {
   render.last = key;
 
   const all = [...items, ...ORGS];
-  const pick = (cat, live) => all.filter((i) => i.cat === cat && i.live === live).sort((a, b) => a.order - b.order);
+  // small entries stay tiles even when they have a live site
+  const pick = (cat, card) => all.filter((i) => i.cat === cat && (i.live && !i.small) === card).sort((a, b) => a.order - b.order);
 
   document.getElementById('big-live').innerHTML = pick('big', true).map(card).join('');
   document.getElementById('big-code').innerHTML = pick('big', false).map(tile).join('');
