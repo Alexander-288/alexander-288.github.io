@@ -19,9 +19,13 @@ const MAP = {
     blurb: 'A small hub that collects simple design mocks.' },
   'ai-racing-gdot-thing': { cat: 'big', order: 5, title: 'AI Racing' },
   'burnt-fighters': { cat: 'code' },
+  // playable, but kept as tiles in Code
+  'html-arcade': { cat: 'code' },
+  'html-mini-games': { cat: 'code', site: 'https://alexander-288.github.io/html-mini-games/mainfull%20copy.html' },
+  'Tetris-in-JS': { cat: 'code', site: 'https://alexander-288.github.io/Tetris-in-JS/Tetris.html' },
   informatica: { cat: 'exp', img: 'previews/informatica.webp', blurb: 'Informatics coursework and experiments, with a gallery.' },
   factorial2: { cat: 'exp', img: 'previews/factorial2.webp', blurb: 'Area between x² and cos x: bisection, trapezoids and Simpson.' },
-  'hypocycloid-explainer': { cat: 'exp', blurb: 'How a hypocycloid is drawn, step by step.' },
+  'hypocycloid-explainer': { cat: 'exp', img: 'previews/hypocycloid.webp', blurb: 'How a hypocycloid is drawn, step by step.' },
   'sorting-showcase': { cat: 'exp', title: 'Sorting Showcase',
     blurb: 'Four sorts shown four ways: a 512-byte bootloader, desktop windows, a screensaver and a terminal.' },
   canvaskit: { cat: 'big', order: 6, title: 'CanvasKit', img: 'previews/canvaskit.webp', logo: 'logos/canvaskit.svg',
@@ -78,13 +82,13 @@ const SNAPSHOT = [
   ['bluntCMS', 0, 'JavaScript', '2026-10-05', 'Stupid simple flat-file CMS: edit your static HTML site right on the page. A few PHP + JS files, no database, no build step.'],
   ['ai-racing-gdot-thing', 0, 'GDScript', '2026-09-09', '3D AI racing competition in Godot 4: build a car\'s brain as a node graph, then race it on tracks it has never seen.'],
   ['burnt-fighters', 0, 'Java', '2026-08-20', 'Makes Create and Create: FireFighting Additions actually put out Burnt Basic fires. NeoForge 1.21.1.'],
-  ['hypocycloid-explainer', 0, 'HTML', '2026-07-28', ''],
-  ['html-arcade', 0, 'JavaScript', '2026-07-28', ''],
-  ['html-mini-games', 0, 'HTML', '2026-07-28', ''],
+  ['hypocycloid-explainer', 1, 'HTML', '2026-07-28', ''],
+  ['html-arcade', 1, 'JavaScript', '2026-07-28', ''],
+  ['html-mini-games', 1, 'HTML', '2026-07-28', ''],
   ['connect-four-python', 0, 'Python', '2026-07-28', ''],
   ['triangle-geometry-cpp', 0, 'C++', '2026-07-28', ''],
   ['not-so-simple-Roulette', 0, 'C++', '2025-11-02', 'My in progress making of a roulette game in terminal using C++'],
-  ['Tetris-in-JS', 0, 'HTML', '2025-03-14', 'This is my go at making playable tetris on a website with JavaScript'],
+  ['Tetris-in-JS', 1, 'HTML', '2025-03-14', 'This is my go at making playable tetris on a website with JavaScript'],
 ].map(([name, pages, language, pushed_at, description]) => ({
   name, has_pages: !!pages, language, pushed_at, description, fork: false, archived: false,
   html_url: `https://github.com/${USER}/${name}`,
@@ -249,6 +253,8 @@ function render(repos) {
 // ---------- hero ----------
 document.getElementById('papers').innerHTML = ['previews/fold.webp', 'previews/cord.webp', 'previews/knf.webp']
   .map((src) => `<img src="${src}" alt="">`).join('');
+
+document.querySelector('.year').textContent = new Date().getFullYear();
 
 const title = document.querySelector('.title span');
 title.innerHTML = [...title.textContent].map((c, i) => `<span class="ch" style="--i:${i}">${c}</span>`).join('');
