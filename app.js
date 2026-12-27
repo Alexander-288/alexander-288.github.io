@@ -3,6 +3,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // where each repo goes; order sets the order on the page
 // cat: big | exp ; anything else with Pages lands in "big", without Pages in "code"
+// a live site with no img shows as a small tile with a Site button
 const MAP = {
   fold: { cat: 'big', order: 2, img: 'previews/fold.webp', logo: 'logos/fold.svg', lbg: '#111', lsize: '62%',
     blurb: 'Gradient and fold generator on the GPU, with image, video and shader export.' },
@@ -14,7 +15,9 @@ const MAP = {
   bluntCMS: { cat: 'big', order: 1, small: true, site: 'https://alexander-288.github.io/bluntcms-site/' },
   'fluidity-ui': { cat: 'big', order: 3, small: true, site: true, title: 'Fluidity UI',
     blurb: 'Liquid UI components that pour, stretch and merge. No dependencies.' },
-  'ai-racing-gdot-thing': { cat: 'big', order: 4, title: 'AI Racing' },
+  'mock-hub': { cat: 'big', order: 4, small: true, site: true, title: 'Mock Hub',
+    blurb: 'A small hub that collects simple design mocks.' },
+  'ai-racing-gdot-thing': { cat: 'big', order: 5, title: 'AI Racing' },
   'burnt-fighters': { cat: 'code' },
   informatica: { cat: 'exp', img: 'previews/informatica.webp', blurb: 'Informatics coursework and experiments, with a gallery.' },
   factorial2: { cat: 'exp', img: 'previews/factorial2.webp', blurb: 'Area between x² and cos x: bisection, trapezoids and Simpson.' },
@@ -70,6 +73,7 @@ const SNAPSHOT = [
   ['factorial2', 1, 'HTML', '2026-10-16', ''],
   ['informatica', 1, 'HTML', '2026-09-24', ''],
   ['Tessera', 1, 'HTML', '2026-08-26', ''],
+  ['mock-hub', 1, 'JavaScript', '2026-12-27', ''],
   ['fluidity-ui', 1, 'JavaScript', '2026-12-19', ''],
   ['bluntCMS', 0, 'JavaScript', '2026-10-05', 'Stupid simple flat-file CMS: edit your static HTML site right on the page. A few PHP + JS files, no database, no build step.'],
   ['ai-racing-gdot-thing', 0, 'GDScript', '2026-09-09', '3D AI racing competition in Godot 4: build a car\'s brain as a node graph, then race it on tracks it has never seen.'],
@@ -214,7 +218,8 @@ function render(repos) {
         cat: m.cat || (r.has_pages ? 'big' : 'code'),
         order: m.order || 99,
         live: r.has_pages,
-        site: m.site === true ? (r.homepage || pagesUrl(r.name)) : m.site,
+        small: m.small || !m.img,
+        site: m.site === true || (r.has_pages && !m.img && !m.site) ? (r.homepage || pagesUrl(r.name)) : m.site,
         url: r.homepage || pagesUrl(r.name),
         repo: r.html_url,
         sub: m.blurb || r.description || '',
