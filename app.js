@@ -21,7 +21,6 @@ const MAP = {
   'burnt-fighters': { cat: 'code' },
   // playable, but kept as tiles in Code
   'html-arcade': { cat: 'code' },
-  'html-mini-games': { cat: 'code', site: 'https://alexander-288.github.io/html-mini-games/mainfull%20copy.html' },
   'Tetris-in-JS': { cat: 'code', site: 'https://alexander-288.github.io/Tetris-in-JS/Tetris.html' },
   informatica: { cat: 'exp', img: 'previews/informatica.webp', blurb: 'Informatics coursework and experiments, with a gallery.' },
   factorial2: { cat: 'exp', img: 'previews/factorial2.webp', blurb: 'Area between x² and cos x: bisection, trapezoids and Simpson.' },
@@ -65,6 +64,7 @@ const ORGS = [
 
 // repos never shown
 const HIDE = new Set([
+  'html-mini-games', // near copy of Tetris-in-JS
   USER, `${USER}.github.io`, 'cpp-project-template', 'wizytowka-business-card', 'portfolio',
   'GameEngineProject', 'Create-Foundation', 'bluntcms-site',
 ].map((s) => s.toLowerCase()));
@@ -84,7 +84,6 @@ const SNAPSHOT = [
   ['burnt-fighters', 0, 'Java', '2026-08-20', 'Makes Create and Create: FireFighting Additions actually put out Burnt Basic fires. NeoForge 1.21.1.'],
   ['hypocycloid-explainer', 1, 'HTML', '2026-07-28', ''],
   ['html-arcade', 1, 'JavaScript', '2026-07-28', ''],
-  ['html-mini-games', 1, 'HTML', '2026-07-28', ''],
   ['connect-four-python', 0, 'Python', '2026-07-28', ''],
   ['triangle-geometry-cpp', 0, 'C++', '2026-07-28', ''],
   ['not-so-simple-Roulette', 0, 'C++', '2025-11-02', 'My in progress making of a roulette game in terminal using C++'],
